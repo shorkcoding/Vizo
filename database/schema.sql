@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DỰ ÁN VIZO - HỆ THỐNG KHẢO THÍ TRỰC TUYẾN (B2B SaaS)
--- Task: TSK-12 | Engine: InnoDB | Charset: utf8mb4
+-- Engine: InnoDB | Charset: utf8mb4
 -- =====================================================================
 
 SET FOREIGN_KEY_CHECKS = 0;
