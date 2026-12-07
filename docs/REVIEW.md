@@ -32,3 +32,20 @@ Giữ palette, font, layout và họa tiết đã được duyệt. Các thay đ
 ## Giới hạn còn lại
 
 M3 chưa có IndexedDB/revision/idempotency/xử lý xung đột. M4 chưa có import/export, audit log hoặc server-side pagination. M5 chưa xác nhận Figma/tải/Windows/backup vận hành. Trình sửa nguồn đề trên UI và API quản lý lưu trữ chưa được bổ sung. Xem ROADMAP.md thay vì coi dữ liệu nền đã đủ là toàn bộ tính năng đã hoàn thành.
+
+
+## TSK-04 — cập nhật theo phê duyệt ngày 07/12/2026
+
+- Chuyển document vào `app/Views/layouts/app.php`, dùng module trình bày `ui/shell.js`; giữ router hash và API 0.2.0. CSS được định dạng dễ đọc, giữ thứ tự cascade; thay đổi chức năng CSS là flex shell/footer và chống tràn chữ trong khung chung.
+- Kiểm tra HTML render bằng PHP tại base `/` và `/Vizo/public`: một header/main/footer, ID duy nhất, script module, đường dẫn tài nguyên local và nội dung khi JavaScript chưa hoạt động. Đây là kiểm tra HTML đầu ra, không phải xác nhận chạy Apache Windows.
+- Cú pháp PHP/JS và 5 kiểm tra hàng đợi cũ đạt. Kết quả M1/M2 ở đầu tài liệu là bằng chứng của vòng trước; kết quả CI trên commit TSK-04 được xem tại PR, không suy ra từ lượt kiểm cũ.
+- Trình duyệt thực tế: module khởi động thành công; Chart vẽ và DataTables tìm kiếm hoạt động; khung CSS 360/390/768/1280px không cuộn ngang toàn trang, mỗi trang có một header/main/footer. Các khung này là iframe bên trái canvas QA rộng, không phải thiết bị thật.
+- Skip link dùng bàn phím giữ URL và focus main. Chuyển route giữ header ở đầu; theme tối/chữ lớn 18px/giảm chuyển động được giữ sau tải lại. Màu thanh trình duyệt khớp token theme. Với trang ngắn 390px, đáy footer trùng chiều cao viewport 936px.
+- Đã kiểm tra hai vai trò khung: khách và giáo viên mẫu; tài khoản/dữ liệu ảnh là seed minh họa. Không thấy lỗi JavaScript của ứng dụng trong log trình duyệt đã quan sát. Không thực hiện kiểm tra thiết bị thật, iOS/Android, toàn bộ trình đọc màn hình hay production.
+- Rà soát độc lập theo hợp đồng thay thế trả `ship` cho tám ảnh được cung cấp và nguồn được lấy mẫu; không chạy detector do bootstrap trước đó bị từ chối. Không suy ra các màn hình thi đã được chụp lại trong gói kiểm tra khung TSK-04.
+
+Đối chiếu tài liệu thiết kế sau cùng: 28/28 token màu sáng/tối khớp; font, radius và thứ tự cascade được giữ. DESIGN.md và sidecar được bảo toàn cho phần mở rộng này.
+
+![Khung Vizo TSK-04 — bản PHP cục bộ, dữ liệu minh họa](review/tsk04-shell.jpg)
+
+TSK-05 có [phương án để duyệt](TSK-05-PLAN.md), chưa được triển khai trong vòng này. TSK-06 giữ OpenAPI 0.2.0. Quy tắc TSK-07 một lượt/học sinh/lần giao đã chốt nhưng chưa áp dụng vào backend; dữ liệu cũ không bị xóa hoặc gộp để giả lập quy tắc mới.

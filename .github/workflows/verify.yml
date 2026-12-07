@@ -51,7 +51,9 @@ jobs:
       - name: Syntax and schema snapshot
         run: |
           find app public scripts -name '*.php' -print0 | xargs -0 -n1 php -l
-          node --check public/assets/app.js
+          node --input-type=module --check < public/assets/app.js
+          node --input-type=module --check < public/assets/ui/shell.js
+          node --check public/assets/preferences.js
           node --check public/assets/autosave.js
           python database/migrate.py --check-snapshot
           python tests/validate_contract.py

@@ -23,6 +23,8 @@ Website dùng PHP MVC/PDO với database thật. Giao diện TSK-04–07 gồm s
 
 Đọc [lộ trình và tiêu chí nghiệm thu](docs/ROADMAP.md) trước khi đánh dấu nhiệm vụ hoàn thành. [Kiến trúc dữ liệu](docs/INTEGRATION.md), [hợp đồng HTTP](contracts/openapi.json), [hướng dẫn API](docs/API.md) và [kết quả kiểm tra](docs/REVIEW.md) cùng mô tả bản này.
 
+TSK-04 chuẩn hóa khung dùng chung trong `app/Views/layouts/app.php` và module `public/assets/ui/shell.js`, tiếp tục dùng router `#/`. Xem [quy chuẩn front-end và cách mở rộng màn hình](docs/FRONTEND.md). Các thay đổi TSK-05–07 được lập kế hoạch và duyệt riêng.
+
 ### Cài mới trên XAMPP/PHP CLI
 
 Yêu cầu PHP 8.2+ với pdo_mysql; MariaDB 10.4+ hoặc MySQL 8.0+; Python 3.12. Node chỉ cần cho kiểm thử/cập nhật vendor. Font và thư viện giao diện đã được lưu trong public/assets, không cần CDN.
