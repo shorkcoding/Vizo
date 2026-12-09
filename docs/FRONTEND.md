@@ -1,4 +1,4 @@
-# Front-end Vizo — TSK-04
+# Front-end Vizo — TSK-04 và TSK-05
 
 ## Cấu trúc và trách nhiệm
 
@@ -8,6 +8,8 @@
 | `app/Views/layouts/app.php` | Document HTML5 dùng chung: metadata, tài nguyên local, trạng thái khởi động, dialog cài đặt, footer ban đầu |
 | `public/assets/app.js` | Entry ES Module, router `#/`, trạng thái phiên và điều phối màn hình |
 | `public/assets/ui/shell.js` | Hàm trình bày Header/Footer, escape dữ liệu và focus vùng main; không gọi API hoặc giữ trạng thái nghiệp vụ |
+| `public/assets/ui/exam.js`, `ui/rich-content.js` | Trình bày bài thi/xem lại và render nội dung an toàn; không sở hữu nghiệp vụ |
+| `public/assets/exam.css` | Rule phòng thi tách riêng, nạp trong luồng thi/xem lại |
 | `public/assets/app.css` | Token và thành phần Vizo; các rule cuối giữ thứ tự cascade của hệ thống đã duyệt |
 | `public/assets/preferences.js` | Khôi phục theme/chữ lớn/giảm chuyển động trước khi hiển thị, cập nhật màu thanh trình duyệt từ token CSS |
 | `public/assets/autosave.js` | Bộ lưu đáp án hiện có; giao thức và giới hạn vẫn theo API 0.2.0 |
@@ -32,7 +34,7 @@ Tài nguyên entry nhận revision từ nội dung file front-end và package-lo
 
 ## Phạm vi đã chốt cho các bước tiếp theo
 
-TSK-05 hướng tới công thức Toán và hình ảnh trong câu hỏi/phương án; hợp đồng dữ liệu, render an toàn và tài nguyên cụ thể cần được trình duyệt riêng trước khi triển khai. TSK-06 tiếp tục dùng OpenAPI 0.2.0. TSK-07 được chốt một lượt/học sinh/lần giao; giao lại cùng đề ở một lần giao mới cho phép lượt mới. Quy tắc TSK-07 này chưa được áp dụng vào nghiệp vụ trong TSK-04.
+TSK-05 đã được duyệt và triển khai công thức/ảnh nội bộ trong string API hiện có; xem [quy ước nội dung và nghiệm thu](TSK-05-REVIEW.md). Không có upload ảnh. Bundle `exam-content.mjs` và CSS nạp bất đồng bộ khi vào phòng chờ/bài làm; cùng revision tài nguyên trong meta `vizo-ui-revision`. Import mới có ticket guard để không render lại route đã rời. TSK-06 tiếp tục dùng OpenAPI 0.2.0. TSK-07 được chốt một lượt/học sinh/lần giao; giao lại cùng đề ở một lần giao mới cho phép lượt mới. Quy tắc TSK-07 này chưa được áp dụng vào nghiệp vụ trong TSK-04.
 
 ## Kiểm tra
 

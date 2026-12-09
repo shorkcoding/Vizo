@@ -11,3 +11,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Approved TSK-04 follow-up (2026-12-07)
 Keep Draft PR #6, the hash router and the existing visual system. Shared HTML lives in app/Views/layouts/app.php; ui/shell.js provides presentation-only Header/Footer/focus. Verify 360/390/768/1280px, skip-link routing, reading preferences, vendor readiness and the initial/no-JS footer. TSK-05 math/images and TSK-07 one attempt per student per assignment require their own detailed implementation approval; API 0.2.0 stays fixed for this step.
+
+## Approved TSK-05 follow-up (2026-12-09)
+Internal image namespace /assets/images/exams with alt, KaTeX/Markdown in existing API 0.2.0 strings. Shared question/option/review renderer; zoom does not select answers. Preserve existing two-column composition, responsive save-first order, server time and grading. Strengthen submit acknowledgement states and bound announcements. No upload or TSK-07 one-attempt policy in this patch. Ordinary extension: no replacement concept/comp round.

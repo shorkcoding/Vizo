@@ -53,11 +53,18 @@ jobs:
           find app public scripts -name '*.php' -print0 | xargs -0 -n1 php -l
           node --input-type=module --check < public/assets/app.js
           node --input-type=module --check < public/assets/ui/shell.js
+          node --input-type=module --check < public/assets/ui/exam.js
+          node --input-type=module --check < public/assets/ui/rich-content.js
           node --check public/assets/preferences.js
           node --check public/assets/autosave.js
           python database/migrate.py --check-snapshot
           python tests/validate_contract.py
           git diff --check
-      - run: node --test tests/answers.test.cjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Reproducible local vendor assets
+        run: |
+          npm run vendor
+          git diff --exit-code -- public/assets/vendor
       - name: Fresh install, upgrade fixtures, API and response contract
         run: node scripts/test-integration.mjs --reset-test-database

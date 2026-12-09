@@ -1,4 +1,4 @@
-# TSK-05 — phương án trình duyệt, chưa triển khai
+# TSK-05 — phương án đã duyệt, triển khai trong Draft PR #6
 
 Tiếp tục Draft PR #6, router `#/` và nhận diện Vizo. Mục tiêu là phòng thi hai cột dễ thao tác, hỗ trợ chữ/công thức/hình ảnh trong câu hỏi và phương án, vẫn dùng đúng dữ liệu lượt thi và thời hạn máy chủ.
 
@@ -37,4 +37,4 @@ Tiếp tục Draft PR #6, router `#/` và nhận diện Vizo. Mục tiêu là ph
 - Chọn phương án, đổi câu, tải lại, lưu tạm và nộp giữ đúng ID/lượt thi/phiên bản; phóng ảnh không thay đổi lựa chọn.
 - Kiểm tra desktop/mobile, sáng/tối, chữ lớn, bàn phím và các dialog; đối chiếu API/CI hiện có.
 
-Tham khảo đã đọc: [KaTeX options](https://katex.org/docs/options), [markdown-it safety](https://github.com/markdown-it/markdown-it/blob/master/docs/safety.md). Đây là phương án cần người dùng duyệt trước khi viết mã TSK-05.
+Tham khảo đã đọc: [KaTeX options](https://katex.org/docs/options), [markdown-it safety](https://github.com/markdown-it/markdown-it/blob/master/docs/safety.md). Người dùng đã duyệt ảnh nội bộ theo API hiện tại ngày 09/12/2026. Chi tiết triển khai và nghiệm thu: [TSK-05-REVIEW.md](TSK-05-REVIEW.md).

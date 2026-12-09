@@ -23,7 +23,7 @@ Website dùng PHP MVC/PDO với database thật. Giao diện TSK-04–07 gồm s
 
 Đọc [lộ trình và tiêu chí nghiệm thu](docs/ROADMAP.md) trước khi đánh dấu nhiệm vụ hoàn thành. [Kiến trúc dữ liệu](docs/INTEGRATION.md), [hợp đồng HTTP](contracts/openapi.json), [hướng dẫn API](docs/API.md) và [kết quả kiểm tra](docs/REVIEW.md) cùng mô tả bản này.
 
-TSK-04 chuẩn hóa khung dùng chung trong `app/Views/layouts/app.php` và module `public/assets/ui/shell.js`, tiếp tục dùng router `#/`. Xem [quy chuẩn front-end và cách mở rộng màn hình](docs/FRONTEND.md). Các thay đổi TSK-05–07 được lập kế hoạch và duyệt riêng.
+TSK-04 chuẩn hóa khung dùng chung trong `app/Views/layouts/app.php` và module `public/assets/ui/shell.js`, tiếp tục dùng router `#/`. Xem [quy chuẩn front-end và cách mở rộng màn hình](docs/FRONTEND.md). TSK-05 đã triển khai công thức và ảnh nội bộ theo phê duyệt, kèm [hướng dẫn nghiệm thu/demo](docs/TSK-05-REVIEW.md) và [JSON đề mẫu](docs/examples/tsk05-rich-exam.json). TSK-06–07 được lập kế hoạch và duyệt riêng.
 
 ### Cài mới trên XAMPP/PHP CLI
 

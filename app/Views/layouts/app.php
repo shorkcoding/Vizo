@@ -1,7 +1,7 @@
 <?php
 /** Shared document; role-specific pages are mounted by the hash-router client. */
 $uiHash = hash_init('sha256');
-foreach (['app.js', 'ui/shell.js', 'app.css', 'preferences.js'] as $file) {
+foreach (['app.js', 'ui/shell.js', 'ui/exam.js', 'ui/rich-content.js', 'exam.css', 'app.css', 'preferences.js'] as $file) {
     hash_update_file($uiHash, ROOT.'/public/assets/'.$file);
 }
 hash_update_file($uiHash, ROOT.'/package-lock.json');
@@ -15,6 +15,7 @@ $homeUrl = htmlspecialchars(BASE_PATH.'/#/', ENT_QUOTES);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="vizo-base" content="<?=htmlspecialchars(BASE_PATH, ENT_QUOTES)?>">
+    <meta name="vizo-ui-revision" content="<?=$uiRevision?>">
     <meta name="theme-color" content="#f5f7f8">
     <title>Vizo · Không gian học tập</title>
     <!-- Vendor foundation precedes the approved Vizo overrides. -->
