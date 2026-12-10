@@ -1,4 +1,4 @@
-# Front-end Vizo — TSK-04 và TSK-05
+# Front-end Vizo — TSK-04–07
 
 ## Cấu trúc và trách nhiệm
 
@@ -8,6 +8,8 @@
 | `app/Views/layouts/app.php` | Document HTML5 dùng chung: metadata, tài nguyên local, trạng thái khởi động, dialog cài đặt, footer ban đầu |
 | `public/assets/app.js` | Entry ES Module, router `#/`, trạng thái phiên và điều phối màn hình |
 | `public/assets/ui/shell.js` | Hàm trình bày Header/Footer, escape dữ liệu và focus vùng main; không gọi API hoặc giữ trạng thái nghiệp vụ |
+| `public/assets/ui/entry.js`, `public/assets/entry.css` | Trình bày đăng nhập/đăng ký/phòng chờ và các trạng thái; session/API/đồng hồ vẫn ở app.js |
+| `public/assets/ui/reporting.js` | Histogram năm khoảng từ lượt thực tế của đúng lần giao; tổng lịch sử dùng thống kê SQL |
 | `public/assets/ui/exam.js`, `ui/rich-content.js` | Trình bày bài thi/xem lại và render nội dung an toàn; không sở hữu nghiệp vụ |
 | `public/assets/exam.css` | Rule phòng thi tách riêng, nạp trong luồng thi/xem lại |
 | `public/assets/app.css` | Token và thành phần Vizo; các rule cuối giữ thứ tự cascade của hệ thống đã duyệt |
@@ -19,7 +21,7 @@ Khung trình bày nằm trong Views; Models/Controllers hiện tại tiếp tụ
 
 ## Nạp tài nguyên
 
-CSS: Bootstrap 5.3.8 → DataTables 2.3.7 → font local → app.css. JS preferences chạy sớm; SweetAlert2 11.26.3, Chart.js 4.5.1, jQuery 3.7.1, DataTables và autosave dùng defer. jQuery phải đứng trước DataTables. Entry `app.js` có `type="module"`, import `ui/shell.js`, rồi khởi động khi DOMContentLoaded để các vendor defer đã thực thi. Môi trường phục vụ file phải trả đúng MIME JavaScript; mở qua PHP/HTTP, không mở entry bằng file://.
+CSS: Bootstrap 5.3.8 → DataTables 2.3.7 → font local → app.css → entry.css. JS preferences chạy sớm; SweetAlert2 11.26.3, Chart.js 4.5.1, jQuery 3.7.1, DataTables và autosave dùng defer. jQuery phải đứng trước DataTables. Entry `app.js` có `type="module"`, import `ui/shell.js`, `ui/entry.js` và `ui/reporting.js`, rồi khởi động khi DOMContentLoaded để các vendor defer đã thực thi. Môi trường phục vụ file phải trả đúng MIME JavaScript; mở qua PHP/HTTP, không mở entry bằng file://.
 
 Tài nguyên entry nhận revision từ nội dung file front-end và package-lock, độc lập `contract_version` của API. Import shell có revision riêng; khi sửa module con cần tăng revision import cùng commit. Web server khi triển khai cần cho phép revalidate các module con; không áp dụng cache immutable dài hạn cho đường dẫn module chưa có hash trong tên. Node chỉ phục vụ công cụ phát triển và kiểm tra; trình duyệt tải ES Modules trực tiếp.
 
@@ -32,9 +34,11 @@ Tài nguyên entry nhận revision từ nội dung file front-end và package-lo
 - Màu giao diện dùng biến CSS đã duyệt; lần truy cập đầu sáng, lựa chọn được lưu tại trình duyệt. Header/Footer có trên trạng thái tải, lỗi, các trang và bản HTML trước khi module chạy.
 - `.app-shell` chiếm ít nhất chiều cao viewport và dùng flex để footer đi theo nội dung. Giữ các breakpoint hiện có 1050/800/480px; kiểm tra thêm 360/390/768/1280px, chữ lớn, tên dài và focus bàn phím. Vùng cuộn bảng/nav là có chủ ý, không tạo cuộn ngang toàn trang.
 
-## Phạm vi đã chốt cho các bước tiếp theo
+## Phạm vi TSK-05–07
 
-TSK-05 đã được duyệt và triển khai công thức/ảnh nội bộ trong string API hiện có; xem [quy ước nội dung và nghiệm thu](TSK-05-REVIEW.md). Không có upload ảnh. Bundle `exam-content.mjs` và CSS nạp bất đồng bộ khi vào phòng chờ/bài làm; cùng revision tài nguyên trong meta `vizo-ui-revision`. Import mới có ticket guard để không render lại route đã rời. TSK-06 tiếp tục dùng OpenAPI 0.2.0. TSK-07 được chốt một lượt/học sinh/lần giao; giao lại cùng đề ở một lần giao mới cho phép lượt mới. Quy tắc TSK-07 này chưa được áp dụng vào nghiệp vụ trong TSK-04.
+TSK-05 đã được duyệt và triển khai công thức/ảnh nội bộ trong string API hiện có; xem [quy ước nội dung và nghiệm thu](TSK-05-REVIEW.md). Không có upload ảnh. Các module bài thi, bundle `exam-content.mjs`, `exam.css` và CSS KaTeX nạp bất đồng bộ trước yêu cầu tạo lượt mới hoặc khi mở một lượt đã có; không nạp chỉ vì vào phòng chờ. Tài nguyên này dùng revision trong meta `vizo-ui-revision`. Nếu tải lỗi trước khi bắt đầu, chưa gửi yêu cầu tạo lượt và chưa trừ credit. Import có ticket guard để không render lại route đã rời.
+
+TSK-06 tiếp tục dùng OpenAPI 0.2.0. TSK-07 đã áp dụng một lượt/học sinh/lần giao trong dịch vụ start; giao lại cùng đề ở một lần giao mới cho phép lượt mới. Entry CSS dùng token, font và ảnh nhận diện có sẵn; bố cục và trạng thái riêng của các màn hình không thay thế hệ thống trong `DESIGN.md` và `.impeccable/design.json`. Chi tiết luồng, trạng thái, bằng chứng và giới hạn nghiệm thu ở [TSK-06–07](TSK-06-07-REVIEW.md).
 
 ## Kiểm tra
 

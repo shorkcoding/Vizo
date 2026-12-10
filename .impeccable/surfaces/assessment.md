@@ -14,3 +14,11 @@ Keep Draft PR #6, the hash router and the existing visual system. Shared HTML li
 
 ## Approved TSK-05 follow-up (2026-12-09)
 Internal image namespace /assets/images/exams with alt, KaTeX/Markdown in existing API 0.2.0 strings. Shared question/option/review renderer; zoom does not select answers. Preserve existing two-column composition, responsive save-first order, server time and grading. Strengthen submit acknowledgement states and bound announcements. No upload or TSK-07 one-attempt policy in this patch. Ordinary extension: no replacement concept/comp round.
+
+
+## TSK-06 / TSK-07 extension (2026-12-10)
+The user authorized comprehensive TSK-05–07 work and specifically prioritized Login/Register/Waiting Room; existing world and shared shell remain fixed. This is a precisely specified extension, code-led with no replacement concept round.
+FIRST VIEWPORT: Authentication pairs the existing blue Đông Sơn identity panel with a 430px form; mobile stacks a compact introduction above the form. Waiting leads with the exam identity, duration, question count, schedule and one-attempt rule, plus a separate readiness region. Forms expose errors at their inputs, password visibility, real request status, role choice and the exact API registration fields.
+SIGNATURE INTERACTION: A waiting room crosses its opening boundary only after server revalidation, preserving the acknowledgement; an existing attempt offers resume/result instead of creating another. The teacher's histogram filter recomputes only the selected assignment's persisted attempts and offers a real data table. Exam navigation can jump to an unanswered question.
+CONSTRAINTS: Keep tokens/fonts/identity art, no new claims, no upload/reset-email/provider-login promises, no migration or DTO change. One-attempt start reuses existing records under current locks. No claim of multi-tab conflict resolution or production/load verification.
+QUALITY BAR: Readable, calm and immediately usable across 360/390/768/1280px, light/dark and larger text. Readiness and grading remain server-owned. Reused artwork keeps its existing provenance.

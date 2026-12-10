@@ -23,7 +23,7 @@ Website dùng PHP MVC/PDO với database thật. Giao diện TSK-04–07 gồm s
 
 Đọc [lộ trình và tiêu chí nghiệm thu](docs/ROADMAP.md) trước khi đánh dấu nhiệm vụ hoàn thành. [Kiến trúc dữ liệu](docs/INTEGRATION.md), [hợp đồng HTTP](contracts/openapi.json), [hướng dẫn API](docs/API.md) và [kết quả kiểm tra](docs/REVIEW.md) cùng mô tả bản này.
 
-TSK-04 chuẩn hóa khung dùng chung trong `app/Views/layouts/app.php` và module `public/assets/ui/shell.js`, tiếp tục dùng router `#/`. Xem [quy chuẩn front-end và cách mở rộng màn hình](docs/FRONTEND.md). TSK-05 đã triển khai công thức và ảnh nội bộ theo phê duyệt, kèm [hướng dẫn nghiệm thu/demo](docs/TSK-05-REVIEW.md) và [JSON đề mẫu](docs/examples/tsk05-rich-exam.json). TSK-06–07 được lập kế hoạch và duyệt riêng.
+TSK-04 chuẩn hóa khung dùng chung trong `app/Views/layouts/app.php` và module `public/assets/ui/shell.js`, tiếp tục dùng router `#/`. Xem [quy chuẩn front-end và cách mở rộng màn hình](docs/FRONTEND.md). TSK-05 đã triển khai công thức và ảnh nội bộ theo phê duyệt, kèm [hướng dẫn nghiệm thu/demo](docs/TSK-05-REVIEW.md) và [JSON đề mẫu](docs/examples/tsk05-rich-exam.json). TSK-06–07 được mở rộng theo yêu cầu ngày 10/12/2026: biểu mẫu tài khoản, phòng chờ theo giờ máy chủ, một lượt/học sinh/lần giao và lọc phổ điểm; xem [hướng dẫn nghiệm thu](docs/TSK-06-07-REVIEW.md).
 
 ### Cài mới trên XAMPP/PHP CLI
 
@@ -74,7 +74,7 @@ Tài khoản seed chỉ dùng ở môi trường phát triển; mật khẩu chu
 | Học sinh | sv.cuong@vizo.vn | Mã lớp CLS-PHP24, phòng VIZO-PHP01 trên seed đơn giản |
 | Học sinh | sv.dung@vizo.vn | Xem lịch sử chưa xác minh từ seed trước phiên bản mới |
 
-Phòng mới có mã ROOM-… riêng cho lần giao; không lấy mã đề thay mã phòng. Cả học sinh/giáo viên tự đăng ký, admin không tự đăng ký. Tài khoản mới dùng mặc định SQL: Free, 20 credit. Lượt thi mới dùng một credit của giáo viên sở hữu đề; tiếp tục cùng lượt không trừ thêm. Phổ điểm tính mọi lượt đã nộp có điểm, mỗi lượt một lần; điểm null được cảnh báo riêng.
+Phòng mới có mã ROOM-… riêng cho lần giao; không lấy mã đề thay mã phòng. Cả học sinh/giáo viên tự đăng ký, admin không tự đăng ký. Tài khoản mới dùng mặc định SQL: Free, 20 credit. Mỗi học sinh có một lượt trong mỗi lần giao. Lượt thi mới dùng một credit của giáo viên sở hữu đề; gọi lại start trả lượt cũ, không trừ thêm, kể cả khi đã nộp. Giao lại cùng đề bằng một lần giao mới cho phép lượt mới. Phổ điểm tính mọi lượt đã nộp có điểm, mỗi lượt một lần; điểm null được cảnh báo riêng.
 
 ### Kiểm tra và tác vụ nền
 

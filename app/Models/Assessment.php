@@ -106,10 +106,12 @@ final class Assessment {
             $member=DB::one('SELECT status FROM class_members WHERE class_id=? AND user_id=? FOR UPDATE',[$ce['class_id'],$u['id']]);
             if(!$member||$member['status']!=='active')Http::fail(403,'FORBIDDEN','Bạn chưa có quyền làm bài trong lớp này.');
             $now=DB::now();
-            $active=DB::one("SELECT * FROM exam_attempts WHERE user_id=? AND class_exam_id=? AND status='in_progress' ORDER BY attempt_id DESC LIMIT 1 FOR UPDATE",[$u['id'],$assignmentId]);
-            if($active){
-                if($now<strtotime($active['end_time'].' UTC'))return (int)$active['attempt_id'];
-                self::gradeLocked($active,true);
+            // Serialize on user + assignment above, including the no-attempt case.
+            // Retries always reuse the existing attempt; historical rows stay intact.
+            $existing=DB::one('SELECT * FROM exam_attempts WHERE user_id=? AND class_exam_id=? ORDER BY attempt_id DESC LIMIT 1 FOR UPDATE',[$u['id'],$assignmentId]);
+            if($existing){
+                if($existing['status']==='in_progress'&&$now>=strtotime($existing['end_time'].' UTC'))self::gradeLocked($existing,true);
+                return (int)$existing['attempt_id'];
             }
             if($ce['opens_at']&&$now<strtotime($ce['opens_at']))Http::fail(409,'NOT_OPEN','Phòng thi chưa đến giờ mở.');
             if($ce['closes_at']&&$now>=strtotime($ce['closes_at']))Http::fail(409,'CLOSED','Phòng thi đã đóng.');

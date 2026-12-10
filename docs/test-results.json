@@ -1,10 +1,10 @@
 {
-  "baseCommit": "553d6240c4b1fa9972dfe8e5f022ffea463564ed",
+  "baseCommit": "46639646ddd393caaa6302be06331016cdfdd3c1",
   "contractVersion": "0.2.0",
-  "contractResponses": 65,
+  "contractResponses": 71,
   "runtime": "PHP 8.4 / MariaDB 11.8",
-  "executedAt": "2026-12-05T14:05:04.726Z",
-  "passed": 42,
+  "executedAt": "2026-12-10T04:41:44.822Z",
+  "passed": 45,
   "checks": [
     "Unauthenticated overview rejected",
     "Public registration cannot create admins",
@@ -24,7 +24,9 @@
     "Answer upserts use the existing unique key without duplicate rows",
     "Server grades weighted answers once on a scale of 10",
     "Submitted attempts are read-only",
+    "A submitted assignment cannot create a second attempt or spend another credit",
     "Server deadline rejects late offline answers and finalizes the attempt",
+    "An expired attempt is reused after finalization, never replaced",
     "Teacher dashboard uses all submitted persisted attempts",
     "PDO treats SQL punctuation as class-name data",
     "Question creation uses the actual repository columns",
@@ -45,6 +47,7 @@
     "Assignment completion and shared histogram agree without mixing classrooms",
     "Invalid calendar dates are rejected",
     "The OpenAPI request contract rejects unknown fields and non-object bodies",
+    "Starting an expired existing attempt commits grading and returns its result",
     "Scheduled expiry calls the shared grading service without a browser request",
     "active_session_id invalidates the previous login",
     "Every recorded HTTP response matches the OpenAPI contract"

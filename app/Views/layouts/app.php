@@ -1,7 +1,7 @@
 <?php
 /** Shared document; role-specific pages are mounted by the hash-router client. */
 $uiHash = hash_init('sha256');
-foreach (['app.js', 'ui/shell.js', 'ui/exam.js', 'ui/rich-content.js', 'exam.css', 'app.css', 'preferences.js'] as $file) {
+foreach (['app.js', 'ui/shell.js', 'ui/entry.js', 'ui/reporting.js', 'ui/exam.js', 'ui/rich-content.js', 'exam.css', 'entry.css', 'app.css', 'preferences.js'] as $file) {
     hash_update_file($uiHash, ROOT.'/public/assets/'.$file);
 }
 hash_update_file($uiHash, ROOT.'/package-lock.json');
@@ -23,6 +23,7 @@ $homeUrl = htmlspecialchars(BASE_PATH.'/#/', ENT_QUOTES);
     <link rel="stylesheet" href="<?=$asset('vendor/datatables.min.css')?>">
     <link rel="stylesheet" href="<?=$asset('fonts.css')?>">
     <link rel="stylesheet" href="<?=$asset('app.css')?>">
+    <link rel="stylesheet" href="<?=$asset('entry.css')?>">
     <!-- Restore reading preferences before the first painted page. -->
     <script src="<?=$asset('preferences.js')?>"></script>
     <script src="<?=$asset('vendor/sweetalert2.min.js')?>" defer></script>
