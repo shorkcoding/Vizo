@@ -1065,3 +1065,26 @@ html[data-reduced=true] *,html[data-reduced=true] *::before,html[data-reduced=tr
 .user-name,.page-main h1 {
     overflow-wrap:anywhere
 }
+/* Shared refinements: the same form, recovery and touch vocabulary on every route. */
+.field input::placeholder,.field textarea::placeholder,.form-control::placeholder {
+    color:var(--muted);
+    opacity:1
+}
+.field input[aria-invalid=true],.field textarea[aria-invalid=true],.field select[aria-invalid=true] {
+    border-color:var(--danger)
+}
+.field input:disabled,.field textarea:disabled,.field select:disabled {
+    background:var(--raised);
+    color:var(--muted)
+}
+.field input,.field textarea,.field select,.field-grid>* {min-width:0}
+.page-main:focus {outline:none!important}
+.page-main h2,.page-main h3,.assignment p,.class-list li>div {overflow-wrap:anywhere}
+.page-main .actions,.section-head,.class-list li {min-width:0}
+.link-button {min-height:44px}
+input[type=datetime-local] {color-scheme:inherit}
+@media(max-width:800px) {
+    .guest-header .header-inner {padding-block:14px;min-height:76px}
+    .header-actions .btn {min-height:44px}
+    .page-head {flex-wrap:wrap;gap:20px}
+}

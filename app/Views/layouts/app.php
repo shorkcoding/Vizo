@@ -1,7 +1,7 @@
 <?php
 /** Shared document; role-specific pages are mounted by the hash-router client. */
 $uiHash = hash_init('sha256');
-foreach (['app.js', 'ui/shell.js', 'ui/entry.js', 'ui/reporting.js', 'ui/exam.js', 'ui/rich-content.js', 'exam.css', 'entry.css', 'app.css', 'preferences.js'] as $file) {
+foreach (['app.js', 'ui/shell.js', 'ui/components.js', 'ui/workspace.js', 'ui/entry.js', 'ui/reporting.js', 'ui/exam.js', 'ui/rich-content.js', 'exam.css', 'entry.css', 'app.css', 'preferences.js'] as $file) {
     hash_update_file($uiHash, ROOT.'/public/assets/'.$file);
 }
 hash_update_file($uiHash, ROOT.'/package-lock.json');
@@ -20,23 +20,19 @@ $homeUrl = htmlspecialchars(BASE_PATH.'/#/', ENT_QUOTES);
     <title>Vizo · Không gian học tập</title>
     <!-- Vendor foundation precedes the approved Vizo overrides. -->
     <link rel="stylesheet" href="<?=$asset('vendor/bootstrap.min.css')?>">
-    <link rel="stylesheet" href="<?=$asset('vendor/datatables.min.css')?>">
     <link rel="stylesheet" href="<?=$asset('fonts.css')?>">
     <link rel="stylesheet" href="<?=$asset('app.css')?>">
     <link rel="stylesheet" href="<?=$asset('entry.css')?>">
     <!-- Restore reading preferences before the first painted page. -->
     <script src="<?=$asset('preferences.js')?>"></script>
     <script src="<?=$asset('vendor/sweetalert2.min.js')?>" defer></script>
-    <script src="<?=$asset('vendor/chart.min.js')?>" defer></script>
-    <script src="<?=$asset('vendor/jquery.min.js')?>" defer></script>
-    <script src="<?=$asset('vendor/datatables.min.js')?>" defer></script>
     <script src="<?=$asset('autosave.js')?>" defer></script>
     <script type="module" src="<?=$asset('app.js')?>"></script>
 </head>
 <body>
     <a class="skip" href="#main" data-skip-main>Đến nội dung chính</a>
     <div id="app" class="app-shell">
-        <header class="site-header">
+        <header class="site-header guest-header">
             <div class="shell header-inner">
                 <a class="brand" href="<?=$homeUrl?>"><span class="brand-mark" aria-hidden="true">V</span>VIZO</a>
             </div>

@@ -22,3 +22,11 @@ FIRST VIEWPORT: Authentication pairs the existing blue Đông Sơn identity pane
 SIGNATURE INTERACTION: A waiting room crosses its opening boundary only after server revalidation, preserving the acknowledgement; an existing attempt offers resume/result instead of creating another. The teacher's histogram filter recomputes only the selected assignment's persisted attempts and offers a real data table. Exam navigation can jump to an unanswered question.
 CONSTRAINTS: Keep tokens/fonts/identity art, no new claims, no upload/reset-email/provider-login promises, no migration or DTO change. One-attempt start reuses existing records under current locks. No claim of multi-tab conflict resolution or production/load verification.
 QUALITY BAR: Readable, calm and immediately usable across 360/390/768/1280px, light/dark and larger text. Readiness and grading remain server-owned. Reused artwork keeps its existing provenance.
+
+
+## Whole-project consistency and integration (2026-12-11)
+User delegates judgment to unify the approved world, improve human clarity, respect MVC and merge the complete Draft into the main GitHub project after careful review. Extend the existing composition; no new concept or visual-world replacement.
+FIRST VIEWPORT: Preserve the blue Đông Sơn home/auth identity and task-specific workspace/editor widths. All operational pages share title/action rhythm, form validation, semantic theme and route context. Mobile uses clear stacked layouts without a blank guest navigation row.
+INTERACTION: Teacher authors a real assessment and assignment; student enters, saves and submits; both see the same server result. Submitted/locked/expired student entries link to their actual attempt, with no extra-start invitation. Reporting libraries load only for their tasks.
+MVC: PHP PageController/ApiController handle document/request boundaries; User/Assessment/ExamVersions/Reporting own data; pure workspace/components views render supplied models. app.js owns client coordination, not authoritative grading.
+QUALITY BAR: Real persisted data, clear recovery, one main/h1/footer, accurate current navigation, responsive 390/1280 across all workspace routes plus existing entry sizes, dark/large text, no invented claims. Finish independent review and exact-head CI before merge; no assumption that GitHub merge deploys IIS.

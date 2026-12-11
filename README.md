@@ -17,11 +17,11 @@ Các trung tâm ngoại ngữ, giảng viên tự do và doanh nghiệp vừa v�
 | N25DTCN203 | Bùi Ngọc Thái | Backend |
 | N25DTCN194 | Trang Thanh Phong | Frontend |
 
-## Draft 0.2 — nền tảng dữ liệu và TSK-04–07
+## Nền tảng dữ liệu và TSK-04–07
 
 Website dùng PHP MVC/PDO với database thật. Giao diện TSK-04–07 gồm sảnh học sinh/giáo viên, đăng nhập/đăng ký, phòng chờ, phòng thi hai cột và Chart.js/DataTables. Hai mốc nền tảng **M1/M2** bổ sung OpenAPI thực thi được, migration giữ dữ liệu, lần giao có mã phòng riêng và phiên bản đề cố định. Các mục tiêu rộng hơn trong phần giới thiệu là định hướng, không phải toàn bộ tính năng đã có.
 
-Đọc [lộ trình và tiêu chí nghiệm thu](docs/ROADMAP.md) trước khi đánh dấu nhiệm vụ hoàn thành. [Kiến trúc dữ liệu](docs/INTEGRATION.md), [hợp đồng HTTP](contracts/openapi.json), [hướng dẫn API](docs/API.md) và [kết quả kiểm tra](docs/REVIEW.md) cùng mô tả bản này.
+Đọc [bản rà soát đồng bộ/MVC](docs/RELEASE-REVIEW.md) và [lộ trình và tiêu chí nghiệm thu](docs/ROADMAP.md) trước khi đánh dấu nhiệm vụ hoàn thành. [Kiến trúc dữ liệu](docs/INTEGRATION.md), [hợp đồng HTTP](contracts/openapi.json), [hướng dẫn API](docs/API.md) và [kết quả kiểm tra](docs/REVIEW.md) cùng mô tả bản này.
 
 TSK-04 chuẩn hóa khung dùng chung trong `app/Views/layouts/app.php` và module `public/assets/ui/shell.js`, tiếp tục dùng router `#/`. Xem [quy chuẩn front-end và cách mở rộng màn hình](docs/FRONTEND.md). TSK-05 đã triển khai công thức và ảnh nội bộ theo phê duyệt, kèm [hướng dẫn nghiệm thu/demo](docs/TSK-05-REVIEW.md) và [JSON đề mẫu](docs/examples/tsk05-rich-exam.json). TSK-06–07 được mở rộng theo yêu cầu ngày 10/12/2026: biểu mẫu tài khoản, phòng chờ theo giờ máy chủ, một lượt/học sinh/lần giao và lọc phổ điểm; xem [hướng dẫn nghiệm thu](docs/TSK-06-07-REVIEW.md).
 
@@ -102,3 +102,7 @@ php scripts/expire-attempts.php --limit=100
 CLI dùng cùng dịch vụ chấm điểm với API; không tự cài lịch trên máy người dùng. --limit là số lượt tối đa mỗi lần, cần chọn lịch/tần suất theo tải đã đo.
 
 Khi cập nhật vendor: npm ci rồi npm run vendor. Khi triển khai thật: HTTPS, APP_ENV=production, tài khoản DB có quyền phù hợp, bỏ tài khoản mẫu, cấu hình thời gian host/DB, sao lưu và kiểm thử phục hồi. Các tính năng M3–M5 chưa triển khai được ghi rõ trong ROADMAP.md.
+
+### IIS / Windows Server
+
+Trỏ physical path của IIS site vào `public/`, bật PHP FastCGI và cài URL Rewrite 2.x. `public/web.config` cấu hình default document `index.php`, chuyển URL không phải file/thư mục tới front controller và tắt directory browsing. Giữ cấu hình `.env` ở thư mục gốc bên ngoài public; đặt APP_BASE_PATH nếu dùng application dưới thư mục con. Không nạp seed vào DB đang vận hành; nâng cấp bằng runner theo hướng dẫn trên sau khi sao lưu. Cấu hình XML đã được kiểm tra trong vòng này; nghiệm thu runtime IIS/Windows còn cần thực hiện trên host thực tế.
