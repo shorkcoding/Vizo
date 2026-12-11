@@ -1,0 +1,33 @@
+{
+  "executedAt": "2026-12-11T06:29:24.532Z",
+  "checks": [
+    "Login empty input is labelled, focused and validated locally",
+    "Password visibility and actual server credential error work",
+    "Registration updates role guidance and rejects a mismatched confirmation",
+    "Registration sends the exact API fields and reaches the student lobby",
+    "A new attempt requires the readiness acknowledgement",
+    "A closed room has no enabled start action",
+    "Upcoming room refreshes from the server at the opening boundary",
+    "Exam answer is server-saved and unanswered navigation advances",
+    "Resume opens the same attempt without a new acknowledgement",
+    "Submitted room shows the result action instead of a second attempt",
+    "Assignment chart and accessible table count the actual submitted result",
+    "Login, registration, waiting room and dashboard fit 360/390/768/1280px",
+    "Dark mode, larger text and reduced motion persist across entry routes",
+    "Teacher creates a real class through the UI with labelled inline validation",
+    "UI exam editor adds/removes questions and publishes the exact OpenAPI payload",
+    "Teacher assigns the UI-created exam to the intended class using a confirmed schedule",
+    "Student completes the newly authored assessment; UI submit shows the server score of 5/10",
+    "Student lobby exposes the submitted result rather than another start action",
+    "Lazy-loaded DataTables display the actual learner history and assignment-scoped teacher result",
+    "Every workspace/editor route has one main/h1, active navigation, footer and no page overflow at 390/1280px",
+    "Teacher forms inherit readable dark placeholders and large-text preferences",
+    "Account entry has meaningful page titles and does not download teacher reporting libraries",
+    "Student navigation cannot expose teacher authoring screens",
+    "Overview network failure preserves shell and recovers through Retry",
+    "Session bootstrap failure renders a recoverable page without a JavaScript exception",
+    "Login returns a guest to the exact waiting-room deep link",
+    "No uncaught JavaScript errors in the student flow"
+  ],
+  "passed": 27
+}

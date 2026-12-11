@@ -1,0 +1,26 @@
+{
+  "title": "Minh họa TSK-05 · Toán học (dữ liệu giả lập)",
+  "duration_minutes": 20,
+  "questions": [
+    {
+      "content": "Cho tam giác vuông ABC. Tính độ dài cạnh huyền \\(AC\\).\n\n![Tam giác ABC vuông tại B, AB bằng 3, BC bằng 4, cần tìm AC](/assets/images/exams/triangle-3-4-5.png)\n\n\\[AC^2=AB^2+BC^2\\]",
+      "options": [
+        "\\(AC=5\\)",
+        "\\(AC=7\\)",
+        "\\(AC=\\sqrt{7}\\)",
+        "\\(AC=12\\)"
+      ],
+      "correct": 0
+    },
+    {
+      "content": "Chọn hình mô tả tam giác vuông. Có thể phóng ảnh trước khi chọn phương án.",
+      "options": [
+        "![Tam giác ABC vuông tại B, AB bằng 3, BC bằng 4, cần tìm AC](/assets/images/exams/triangle-3-4-5.png)",
+        "Tam giác đều.",
+        "Đường tròn.",
+        "Hình bình hành."
+      ],
+      "correct": 0
+    }
+  ]
+}
