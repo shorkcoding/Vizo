@@ -10,7 +10,7 @@
     "test:integration": "node scripts/test-integration.mjs",
     "contract:check": "python3 tests/validate_contract.py"
   },
-  "description": "TSK-04–07: PHP MVC, Bootstrap, Vanilla JS, SweetAlert2, Chart.js, DataTables. Front-end vendor files are committed; Node is only needed for development tests.",
+  "description": "Vizo — nền tảng khảo thí và đánh giá năng lực trực tuyến.",
   "dependencies": {
     "bootstrap": "5.3.8",
     "chart.js": "4.5.1",

@@ -1,6 +1,6 @@
 ---
 name: Vizo
-description: Vietnamese learning and assessment interfaces in the approved Vizo visual system.
+description: Shared visual system for the Vizo assessment platform.
 colors:
   page: "#f5f7f8"
   surface: "#fff"
@@ -203,7 +203,7 @@ components:
 
 ## Overview
 
-Vizo uses the approved cool surfaces, green controls, blue accents, Inter interface text and Playfair Display page titles. This document records the implemented system; it does not establish a new metaphor or replace the existing identity. The supplied blue monochrome Đông Sơn drum artwork remains the identity image on the home introduction and student entry surface.
+Vizo uses cool surfaces, green controls, blue accents, Inter interface text and Playfair Display page titles. This document records the implemented system; it does not establish a new metaphor or replace the existing identity. The supplied blue monochrome Đông Sơn drum artwork remains the identity image on the home introduction and student entry surface.
 
 Interfaces are readable and restrained, with a compact shared header, clear title hierarchy, bordered content regions and enough separation for the current question, timer and storage status to be found quickly. Light is the first-visit default. Saved light, dark or system preferences apply across routes, together with the larger-text and reduced-motion options. Every route includes the shared footer and copyright.
 
@@ -214,7 +214,7 @@ Interfaces are readable and restrained, with a compact shared header, clear titl
 - Soft rectangular controls, bordered panels and explicit text for progress and save states.
 - Shared theme, accessibility preferences, header and footer across student and teacher work.
 
-Source authority: `public/assets/app.css` and `public/assets/fonts.css` supply the implemented tokens; `public/assets/preferences.js` supplies preference behavior. The frontmatter retains the approved earlier system, and all fourteen semantic color values in each light/dark set match the current app stylesheet. The web implementation adds task-specific compositions and states within that system. This branch covers the TSK-04–07 code-led extension described in `PRODUCT.md` and `.impeccable/surfaces/assessment.md`; it does not establish a new visual world.
+Source authority: `public/assets/app.css` and `public/assets/fonts.css` supply the implemented tokens; `public/assets/preferences.js` supplies preference behavior. The frontmatter records the shared system, and all fourteen semantic color values in each light/dark set match the current app stylesheet. The web implementation adds task-specific compositions and states within that system. `PRODUCT.md` defines the product purpose and scope; `.impeccable/surfaces/assessment.md` describes the assessment surface. This document supplies visual rules for implementation.
 
 ## Colors
 
@@ -333,9 +333,9 @@ Storage feedback is a persistent text region with polite live announcements. Ser
 
 **The Truthful Status Rule.** A server-save message requires server confirmation. Offline with an available local cache may say “Mất mạng · Đã lưu tạm”; when `cached=false`, show “Mất mạng · Chưa lưu được trên thiết bị” and retain the recovery warning. Do not style an unconfirmed save as a completed server save.
 
-### Design Handoff Status
+### Related Technical Documents
 
-The runnable PHP application is the implementation record for this branch. `docs/API.md` records its repository API contract, and `docs/ASSET_PROVENANCE.md` records the reused artwork and fonts. The independent finish review in `.impeccable/review/finish-review.md` has disposition `ship` for the supplied captures and source-review scope; it does not claim rendered verification of every route or overlay. No Figma file was edited or compared for parity in this branch. This documentation pass changed no application source, API, copy or UI.
+The running application and shared styles are the implementation references. `docs/FRONTEND.md` describes view responsibilities, `docs/API.md` describes the HTTP contract, and `docs/ASSET_PROVENANCE.md` records artwork/font sources and licenses. Historical implementation and review records belong in `docs/development/`; they do not define the current product scope.
 
 ## Do's and Don'ts
 

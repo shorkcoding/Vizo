@@ -1,15 +1,30 @@
-# Vizo — Hệ thống Khảo thí & Đánh giá Năng lực Trực tuyến
-![VIZO](./vizo-banner.gif)
+# Vizo — Nền tảng khảo thí và đánh giá năng lực trực tuyến
 
-Nền tảng khảo thí trực tuyến theo mô hình B2B SaaS giúp các trung tâm đào tạo, trường học và bộ phận tuyển dụng (HR) tổ chức thi trắc nghiệm quy mô lớn, tự động hóa khâu nhập đề từ file Word, giám sát chống gian lận theo thời gian thực và phân tích phổ điểm tự động.
+![Vizo](./vizo-banner.gif)
 
-### Tóm tắt
+Vizo giúp giáo viên và người tổ chức kiểm tra quản lý lớp, giao bài, theo dõi bài làm và xem kết quả trong cùng một hệ thống. Người học có thể tham gia lớp, làm bài trực tuyến và nhìn lại những câu mình đã trả lời.
 
-**Vizo** là hệ thống web khảo thí và đánh giá năng lực trực tuyến được xây dựng trên nền tảng **PHP 8.2+ (PDO), MySQL 8.0+ hoặc MariaDB 10.4+ (InnoDB), JavaScript** kết hợp cùng các tiến trình tự động hóa bằng **Python 3.12**. Hệ thống giải quyết trọn vẹn quy trình khảo thí từ khâu bóc tách ngân hàng câu hỏi tự động, trộn đề ngẫu nhiên, lưu bài làm tức thì (Auto-save) cho đến xuất báo cáo thống kê và chứng chỉ.
+Dự án hướng tới các trường học, trung tâm đào tạo và doanh nghiệp có nhu cầu đánh giá kiến thức, năng lực. Vizo được phát triển theo định hướng dịch vụ phần mềm, với trọng tâm là giảm công việc lặp lại cho người tổ chức và giúp quá trình kiểm tra rõ ràng hơn với người tham gia.
 
-### Mục tiêu
+## Mục tiêu của Vizo
 
-Các trung tâm ngoại ngữ, giảng viên tự do và doanh nghiệp vừa và nhỏ thường tốn nhiều thời gian nhập tay từng câu hỏi lên web, đồng thời gặp rủi ro sập hệ thống khi hàng trăm thí sinh nộp bài cùng lúc hoặc gian lận chuyển tab tra cứu tài liệu. Dự án này ra đời nhằm cung cấp một giải pháp Micro-SaaS gọn nhẹ, chi phí hạ tầng thấp nhưng đảm bảo khả năng chịu tải đồng thời và kiểm soát gian lận chặt chẽ.
+Một bài kiểm tra không chỉ kết thúc ở việc có điểm. Người tổ chức cần biết ai đã làm bài, kết quả thuộc lớp nào và nội dung nào người học còn chưa nắm vững. Người làm bài cần biết mình được làm trong bao lâu, câu trả lời đã được lưu hay chưa và khi nào bài đã được nộp.
+
+Vizo tập trung kết nối những việc đó thành một quy trình thống nhất, từ chuẩn bị bài kiểm tra đến xem lại kết quả. Sự rõ ràng, tính nhất quán của dữ liệu và khả năng tiếp tục công việc khi gặp sự cố là những ưu tiên của sản phẩm.
+
+## Những việc có thể thực hiện
+
+- Tạo lớp học và mời người học tham gia bằng mã lớp.
+- Soạn đề trắc nghiệm, xuất bản và giao bài cho lớp theo lịch.
+- Tham gia bài kiểm tra bằng mã phòng, lưu câu trả lời và nộp bài trực tuyến.
+- Chấm điểm tự động, xem kết quả và xem lại câu trả lời khi được phép.
+- Theo dõi tình hình nộp bài và phân bố điểm của từng lần giao.
+
+## Hướng phát triển
+
+Vizo hướng đến việc giảm thêm thời gian chuẩn bị đề, hỗ trợ nhập nội dung từ tài liệu, khai thác kết quả học tập tốt hơn và đáp ứng nhu cầu tổ chức kiểm tra ở quy mô lớn hơn. Các hướng như nhập đề Word/PDF, báo cáo mở rộng, hỗ trợ giám sát kỳ thi và cấp chứng chỉ cần được phát triển, kiểm chứng trước khi cung cấp như tính năng hoàn chỉnh.
+
+Xem [định hướng sản phẩm](PRODUCT.md) để hiểu rõ phạm vi và các nguyên tắc của Vizo, hoặc [lộ trình phát triển](docs/ROADMAP.md) để theo dõi những hướng đang được ưu tiên. Thông tin cài đặt và tích hợp được trình bày riêng trong [tài liệu kỹ thuật](docs/README.md).
 
 ## Những người tham gia
 | MSSV | Họ và Tên | Vai trò |

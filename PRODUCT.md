@@ -1,20 +1,53 @@
-# Vizo
-<!-- impeccable:product-schema 1 -->
+# Vizo — Định hướng sản phẩm
 
-## Platform
-web
+## Vizo là gì?
 
-## Stack
-PHP 8.2 MVC/PDO, MySQL/MariaDB, HTML5, Bootstrap 5, vanilla JavaScript, SweetAlert2, Chart.js and DataTables. Canonical SQL lives in database/migrations; schema.sql is generated. Python database/setup_db.py upgrades safely by default; demo seed is explicit. contracts/openapi.json is the executable HTTP contract (0.2.0).
+Vizo là nền tảng khảo thí và đánh giá năng lực trực tuyến. Sản phẩm kết nối việc chuẩn bị đề, tổ chức làm bài và theo dõi kết quả, để người tổ chức không phải quản lý từng phần rời rạc.
 
-## Product and audience
-Vietnamese assessment website for teachers and students. Current scope TSK-04 through TSK-07: shared HTML shell, two-column exam/navigator, login/register/waiting room and teacher dashboard/score histogram. The approved data roadmap now implements M1/M2 in Draft: executable API contract, non-destructive SQL upgrades, assignment attribution, immutable exam versions and shared reporting. M3 conflict handling, M4 workers/pagination and M5 production/Figma verification remain explicitly planned in docs/ROADMAP.md.
+Vizo hướng tới một dịch vụ phần mềm phù hợp với giáo viên, trường học, trung tâm đào tạo và doanh nghiệp có nhu cầu đánh giá kiến thức, năng lực. Trải nghiệm cốt lõi hiện tập trung vào giáo viên và người học.
 
-## Confirmed decisions
-Both teacher and student can self-register; admin cannot self-register. Histogram defaults to all submitted attempts, each attempt counted once. Free account credits follow the existing SQL default of 20. First visit uses light; saved light/dark/system and reading preferences span routes. Footer/copyright on every page. Preserve the approved Inter UI, Playfair headings, green controls and blue monochrome Đông Sơn artwork. Keep changes reviewable in the feature branch; on 2026-12-11 the user authorized a consistency/MVC review and integration of the complete Draft PR #6 into the main project after verification. The 2026-12-07 TSK-04 follow-up retains hash routing and moves the shared document into Views/layouts with a presentation-only shell module. The user requested comprehensive TSK-05–07 implementation on 2026-12-10, prioritizing the TSK-06 entry flow and preserving the approved layout. TSK-05 was approved on 2026-12-09: internal raster images and bounded KaTeX/Markdown in existing API string fields, a shared safe renderer, image zoom, and truthful save/submit states; no upload/API/schema changes. One attempt per student per assignment is enforced by the start service under transaction locks; a repeated start returns the existing attempt, including a submitted or locked result. An expired active attempt is graded and committed before being returned. A new assignment permits a new attempt; historical rows are preserved.
+## Bài toán cần giải quyết
 
-## Evidence
-Repository base ff4c9f0e462df8166d240635e53d8048c93f5ccf. Google Sheet reread on 2026-12-05; TSK-03 API contract remains in progress. database uses user_id, exam_id, attempt_id, users.password, classes.class_name, class_exams.open_time/close_time. M1/M2 add exam_versions and identifier retention, assignment room/version fields, and nullable historical assignment attribution. Existing records remain legacy_unattributed rather than guessed. Snapshot-backed grading is implemented; subject, max_attempts, result-policy and revision remain absent. Samples in seed.sql are test material.
+Khi danh sách lớp, đề kiểm tra và điểm số nằm ở nhiều nơi, người tổ chức phải nhập lại thông tin và dễ nhầm giữa các lớp hoặc các lần kiểm tra. Khi làm bài trực tuyến, người học cũng cần được biết rõ thời gian còn lại, trạng thái lưu câu trả lời và kết quả nộp bài.
 
-## Principles
-One connected journey. Server checks permissions and time. Storage status must be truthful. Use actual data for progress. Keep existing SQL and Python responsibilities clear.
+Mục tiêu của Vizo là làm cho những bước này liên tục và dễ theo dõi hơn. Một lớp học, một lần giao bài và kết quả tương ứng cần có mối liên hệ rõ ràng, kể cả khi cùng một đề được sử dụng nhiều lần.
+
+## Vizo phục vụ ai?
+
+**Người tổ chức kiểm tra** cần chuẩn bị nội dung, quản lý lớp hoặc nhóm người tham gia, đặt thời gian làm bài và theo dõi kết quả. Trong phạm vi hiện tại, các công việc này do tài khoản giáo viên thực hiện.
+
+**Người học và người tham gia đánh giá** cần vào đúng bài được giao, làm bài trong thời hạn, biết câu trả lời đã được ghi nhận hay chưa và xem lại kết quả khi được phép.
+
+**Đơn vị đào tạo và tổ chức có nhu cầu đánh giá** là nhóm khách hàng Vizo hướng tới khi mở rộng. Việc quản lý nhiều nhóm, vận hành ổn định và khai thác kết quả sẽ được phát triển từ quy trình kiểm tra cốt lõi này.
+
+## Quy trình cốt lõi
+
+1. Người tổ chức tạo lớp, chuẩn bị đề trắc nghiệm và giao bài theo lịch.
+2. Người học tham gia lớp, kiểm tra thông tin bài được giao rồi bắt đầu làm bài.
+3. Câu trả lời được lưu trong quá trình làm; khi bài kết thúc, hệ thống ghi nhận kết quả theo nội dung đề và thời hạn của lượt thi.
+4. Người học xem kết quả của mình; người tổ chức theo dõi tình hình nộp bài và phân bố điểm của lớp.
+
+Cùng một đề có thể được giao nhiều lần. Mỗi lần giao được theo dõi riêng, để kết quả của lớp này hoặc đợt kiểm tra này không bị lẫn với đợt khác.
+
+## Các nguyên tắc của sản phẩm
+
+- **Rõ ràng với người làm bài.** Thời lượng, hạn kết thúc và trạng thái bài làm phải có thể nhận biết được. Lưu câu trả lời và nộp bài là hai trạng thái khác nhau.
+- **Kết quả có căn cứ.** Điểm gắn với đúng nội dung đề và các câu trả lời đã được hệ thống nhận trong thời hạn. Dữ liệu cũ chưa đủ thông tin cần được ghi chú, không tự suy diễn để làm đầy lịch sử.
+- **Mỗi lần giao có quy tắc nhất quán.** Mỗi người học có một lượt trong một lần giao bài. Trở lại bài đang làm là tiếp tục lượt đó; giáo viên có thể giao lại để tạo lần làm mới.
+- **Xử lý sự cố một cách trung thực.** Khi mất kết nối, người học có thể tiếp tục và lưu tạm nếu thiết bị cho phép. Đồng hồ vẫn chạy; chỉ câu trả lời được máy chủ nhận trước hạn mới được tính. Không báo đã lưu hoặc đã nộp khi chưa có xác nhận.
+- **Tôn trọng quyền truy cập.** Người học chỉ xem bài làm của mình; người tổ chức chỉ quản lý dữ liệu thuộc phạm vi được cấp quyền.
+- **Dễ hiểu trong quá trình sử dụng.** Hướng dẫn và thông báo lỗi cần nói rõ điều đang xảy ra và bước người dùng có thể thực hiện tiếp theo.
+
+## Phạm vi hiện tại
+
+Vizo hỗ trợ đăng ký tài khoản giáo viên và học sinh, tạo và tham gia lớp, soạn đề trắc nghiệm với bốn phương án cho mỗi câu và một đáp án đúng, giao bài theo lịch, lưu câu trả lời, nộp bài và chấm điểm tự động. Nội dung câu hỏi có thể hiển thị công thức và hình minh họa từ tài nguyên nội bộ.
+
+Người tổ chức có thể theo dõi tình hình nộp bài, xem kết quả và phân bố điểm. Người học có thể tiếp tục lượt đang làm và xem lại bài khi được phép. Kết quả của mỗi lần giao được quản lý riêng.
+
+Nhập đề tự động từ Word/PDF, ngân hàng câu hỏi dùng lại độc lập, trộn đề theo quy tắc kỳ kiểm tra, báo cáo mở rộng, giám sát chống gian lận toàn diện, cấp chứng chỉ và quy trình thanh toán thuê bao chưa phải các khả năng hoàn chỉnh của phiên bản hiện tại. Đây là những hướng cần được xem xét và phát triển theo nhu cầu sử dụng thực tế.
+
+## Sản phẩm cần đem lại điều gì?
+
+Người tổ chức có thể theo dõi một kỳ kiểm tra mà không phải ghép lại thông tin từ nhiều nguồn. Người học biết mình đang ở bước nào và có thể tin vào trạng thái bài làm được hiển thị. Khi xem kết quả, cả hai phía đều hiểu điểm số thuộc bài nào, lớp nào và lần kiểm tra nào.
+
+Việc mở rộng Vizo cần phục vụ những kết quả này trước, thay vì chỉ bổ sung thêm chức năng. [Lộ trình phát triển](docs/ROADMAP.md) mô tả các hướng tiếp theo; [tài liệu kỹ thuật](docs/README.md) dành cho cài đặt, tích hợp và bảo trì.

@@ -1,3 +1,5 @@
+> Bản ghi kỹ thuật được lưu để tra cứu lịch sử triển khai và kiểm thử. Nội dung phản ánh thời điểm ghi nhận, không phải mô tả hay cam kết tính năng hiện tại của sản phẩm. Xem [Vizo](../../../PRODUCT.md) và [tài liệu kỹ thuật hiện hành](../../README.md).
+
 # TSK-05 — phương án đã duyệt, triển khai trong Draft PR #6
 
 Tiếp tục Draft PR #6, router `#/` và nhận diện Vizo. Mục tiêu là phòng thi hai cột dễ thao tác, hỗ trợ chữ/công thức/hình ảnh trong câu hỏi và phương án, vẫn dùng đúng dữ liệu lượt thi và thời hạn máy chủ.
