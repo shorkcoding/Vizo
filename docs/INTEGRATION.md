@@ -1,6 +1,6 @@
-# Kiến trúc và tích hợp dữ liệu — Draft 0.2.0
+# Kiến trúc và tích hợp dữ liệu
 
-Stack giữ nguyên PHP MVC/PDO + MySQL/MariaDB, SQL và Python, HTML5/Bootstrap/Vanilla JS. Nền tảng hiện gồm hai mốc M1/M2 của `ROADMAP.md`. TSK-04–07 giữ giao diện đã duyệt; hợp đồng TSK-03 có bản thực thi để nhóm review, chưa coi việc tạo file đặc tả là phê duyệt nghiệp vụ của nhóm.
+Tài liệu dành cho người phát triển và vận hành Vizo. Hệ thống dùng PHP MVC/PDO, MySQL/MariaDB và các công cụ dữ liệu Python; ứng dụng trình duyệt trao đổi với máy chủ qua hợp đồng HTTP. [PRODUCT](../PRODUCT.md) trình bày mục tiêu và phạm vi sản phẩm.
 
 ## Nguồn chuẩn và trách nhiệm
 
@@ -14,16 +14,16 @@ Stack giữ nguyên PHP MVC/PDO + MySQL/MariaDB, SQL và Python, HTML5/Bootstrap
 | Chỉ số tổng quan | `Reporting`; SQL đếm từ lượt đã lưu, giao diện chỉ trình bày |
 | Nhận diện | Giữ nguyên DESIGN.md và bộ token hiện có; không tạo một bảng màu riêng |
 
-Python chạy migration ở bước cài đặt/nâng cấp, không chạy DDL khi mở website. Worker import/export là mốc M4; chưa có worker tự ghi vào bảng nghiệp vụ. PHP giữ quyết định về quyền sở hữu, credit, thời gian và chấm điểm. Node chỉ phục vụ kiểm thử/vendor, không phải runtime bắt buộc của website.
+Python chạy migration ở bước cài đặt/nâng cấp, không chạy DDL khi mở website. Chưa có worker nhập/xuất tự động ghi vào bảng nghiệp vụ. PHP giữ quyết định về quyền sở hữu, credit, thời gian và chấm điểm. Node chỉ phục vụ kiểm thử/vendor, không phải runtime bắt buộc của website.
 
-## Quan hệ dữ liệu mới
+## Quan hệ dữ liệu
 
 - `exams` giữ định danh đề và nguồn soạn thảo trong `questions`/`question_options`.
 - `exam_versions` lưu một snapshot JSON có phiên bản, tiêu đề, thời lượng, câu hỏi, phương án, trọng số và khóa đáp án. Hash kiểm tra tính toàn vẹn sau khi giải mã và serialize theo thứ tự cố định của snapshot schema 1; không hash chuỗi JSON thô do DB trả về. Cùng nội dung dùng lại phiên bản. API không có thao tác sửa snapshot đã xuất bản.
 - `exam_version_items` bảo vệ định danh câu hỏi/phương án bằng FK, kể cả trước khi có đáp án học sinh. Thay đổi nội dung nguồn không đổi snapshot; xóa định danh đã dùng bị chặn.
 - `class_exams` ghim một `version_id`, có mã `room_code` riêng. Đã bỏ unique `(class_id,exam_id)` để một đề có thể được giao lại. Lần giao cũ không tự chuyển sang phiên bản mới.
 - Lượt mới có `class_exam_id`, `version_id`, `attribution_status=linked`. FK ghép ngăn gán một lượt sang phiên bản không thuộc lần giao. Tiếp tục lượt được tìm theo học sinh + lần giao, không theo đề chung.
-- Không cung cấp API xóa cứng đề/lớp. FK mới chặn xóa lịch sử đang được tham chiếu; UI quản lý lưu trữ sẽ được thiết kế ở mốc sau.
+- Không cung cấp API xóa cứng đề/lớp. FK mới chặn xóa lịch sử đang được tham chiếu; Chưa có công cụ quản lý lưu trữ trên website.
 
 ## Chuyển đổi lịch sử v1
 
@@ -43,10 +43,12 @@ HTTP datetime dùng ISO UTC có `Z`; giao diện dùng giờ Việt Nam. Thời 
 
 Phổ điểm tính tất cả lượt `submitted` có điểm, mỗi lượt một lần. Lượt nộp chưa có điểm được đếm và cảnh báo riêng, không biến null thành 0. Các khoảng `[0,2)`, `[2,4)`, `[4,6)`, `[6,8)`, `[8,10]`. Lịch sử chưa rõ lớp vẫn góp vào tổng/phổ điểm và có nhãn riêng. Tiến trình của một lần giao đếm thành viên hiện tại có ít nhất một lượt nộp **đúng lần giao đó**; không kéo lượt cũ hoặc lượt của lớp khác vào.
 
-Lượt thi dùng snapshot, không chạy một truy vấn phương án cho mỗi câu. Nguồn xuất bản lấy câu hỏi/phương án theo lô. Lưu đáp án dùng một upsert theo lô. Tổng quan không còn query số thứ tự cho từng dòng; dùng window function, bản Draft đặt tối thiểu MariaDB 10.4+ hoặc MySQL 8.0+. Kết quả hiện vẫn tải toàn bộ lịch sử cho DataTables; phân trang server và đo tải là M4, chưa khẳng định tối ưu cho dữ liệu lớn.
+Lượt thi dùng snapshot, không chạy một truy vấn phương án cho mỗi câu. Nguồn xuất bản lấy câu hỏi/phương án theo lô. Lưu đáp án dùng một upsert theo lô. Tổng quan không còn query số thứ tự cho từng dòng; dùng window function, yêu cầu tối thiểu MariaDB 10.4+ hoặc MySQL 8.0+. Kết quả hiện vẫn tải toàn bộ lịch sử cho DataTables; chưa có phân trang phía máy chủ hoặc bằng chứng đo tải cho dữ liệu lớn.
 
-## Phạm vi còn lại
+## Giới hạn hiện tại
 
-M3 chưa có revision, operation_id, IndexedDB hoặc giải quyết xung đột nhiều tab/thiết bị. Hàng đợi localStorage hiện có giữ nguyên phạm vi: cùng tab, theo tài khoản/lượt, lưu trạng thái thật, nhận đáp án trước deadline. M4 còn import/export và nhật ký; M5 còn kiểm chứng Windows, tải, phục hồi và Figma. Xem `ROADMAP.md` để không nhầm nền tảng đã triển khai với tính năng chưa xây dựng.
+Chưa có revision, operation_id, hàng đợi IndexedDB hoặc cơ chế giải quyết xung đột khi nhiều tab/thiết bị cùng thao tác. Hàng đợi localStorage hiện có hoạt động trong phạm vi cùng tab, theo tài khoản và lượt thi; việc nhận đáp án vẫn tuân theo deadline máy chủ.
+
+Nhập/xuất tự động, nhật ký nghiệp vụ đầy đủ và phân trang kết quả phía máy chủ cần được phát triển thêm. Cần kiểm chứng cấu hình triển khai, tải và phục hồi dữ liệu trên môi trường sử dụng thực tế. [Lộ trình sản phẩm](ROADMAP.md) mô tả định hướng chung; [hướng dẫn vận hành](INSTALLATION.md) mô tả cách chuẩn bị môi trường.
 
 MySQL có thể chuẩn hóa khoảng trắng và sắp lại key của object JSON; tham khảo [tài liệu JSON chính thức](https://dev.mysql.com/doc/refman/8.0/en/json.html#json-normalization). Codec schema 1 giữ thứ tự key gốc của PHP/Python, thứ tự phần tử mảng và mọi thuộc tính để không bỏ qua dữ liệu khi xác minh. Không sửa checksum/backfill đã áp dụng để xử lý khác biệt định dạng.

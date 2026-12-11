@@ -1,3 +1,5 @@
+> Bản ghi kỹ thuật được lưu để tra cứu lịch sử triển khai và kiểm thử. Nội dung phản ánh thời điểm ghi nhận, không phải mô tả hay cam kết tính năng hiện tại của sản phẩm. Xem [Vizo](../../../PRODUCT.md) và [tài liệu kỹ thuật hiện hành](../../README.md).
+
 # TSK-05–07 — luồng vào thi và sảnh giáo viên
 
 Vòng triển khai ngày 10/12/2026 trên Draft PR #6. Người dùng yêu cầu ưu tiên Đăng nhập, Đăng ký, Phòng chờ và hoàn thiện TSK-05–07. Giữ router `#/`, PHP MVC/PDO, Bootstrap, Vanilla JS, Chart.js, DataTables và OpenAPI 0.2.0.

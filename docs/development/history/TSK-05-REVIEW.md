@@ -1,3 +1,5 @@
+> Bản ghi kỹ thuật được lưu để tra cứu lịch sử triển khai và kiểm thử. Nội dung phản ánh thời điểm ghi nhận, không phải mô tả hay cam kết tính năng hiện tại của sản phẩm. Xem [Vizo](../../../PRODUCT.md) và [tài liệu kỹ thuật hiện hành](../../README.md).
+
 # TSK-05 — Phòng thi hai cột, công thức và ảnh nội bộ
 
 Bản triển khai trong Draft PR #6 theo phê duyệt ngày 09/12/2026. Dùng router `#/`, PHP MVC/PDO và OpenAPI **0.2.0** hiện tại. Không thêm endpoint, migration, field JSON hoặc thay đổi cách máy chủ chấm điểm. Tài liệu này là checklist để chủ sản phẩm nghiệm thu TSK-05; không xác nhận toàn bộ dự án đã sẵn sàng production.
@@ -45,7 +47,7 @@ Cho tam giác vuông ABC. Tính \(AC\).
 1. Khởi động repository theo README, đăng nhập giáo viên và tạo một lớp minh họa. Đăng nhập học sinh ở phiên riêng rồi tham gia bằng mã lớp.
 2. Giáo viên mở **Đề thi → Tạo đề thi**. Dán ví dụ trên vào nội dung, nhập bốn phương án như `\(AC=5\)`, `\(AC=7\)`, `\(AC=\sqrt{7}\)`, `\(AC=12\)` và chọn A là đáp án đúng. Lưu/xuất bản rồi giao cho lớp với thời gian đang mở.
 3. Học sinh mở bài được giao → Phòng chờ → đọc điều kiện → bắt đầu. Phóng ảnh, chọn, đổi câu, tải lại và nộp. Tạo lượt mới vẫn dùng credit theo nghiệp vụ hiện tại.
-4. Nếu kiểm thử qua API, file [tsk05-rich-exam.json](examples/tsk05-rich-exam.json) là body hợp lệ của `POST /api/exams` cho phiên giáo viên có CSRF hiện tại. Đây không phải chức năng import JSON của giao diện; không chép khóa đáp án vào phần dữ liệu gửi cho học sinh.
+4. Nếu kiểm thử qua API, file [tsk05-rich-exam.json](../../examples/tsk05-rich-exam.json) là body hợp lệ của `POST /api/exams` cho phiên giáo viên có CSRF hiện tại. Đây không phải chức năng import JSON của giao diện; không chép khóa đáp án vào phần dữ liệu gửi cho học sinh.
 
 Demo này chỉ thêm lớp/đề/lần giao mới; không yêu cầu reset database hoặc sửa snapshot đã xuất bản. Trình soạn đề hiện dùng textarea/input đã có; thanh công cụ chèn công thức/ảnh và preview khi soạn có thể đề xuất riêng sau khi duyệt phạm vi.
 
@@ -72,7 +74,7 @@ KaTeX 0.19.1, markdown-it 15.0.3 được bundle bằng esbuild 0.28.2; chỉ ph
 - `npm test`: 20 ca (15 nội dung/giao diện thuần + 5 lưu đáp án).
 - Integration cục bộ: 42 kiểm tra API; 65 phản hồi khớp OpenAPI; 13 kiểm tra migration, chỉ reset DB dành riêng cho kiểm thử.
 - Trình duyệt Chrome cục bộ: chọn bằng Space; lưu/tải lại giữ đúng ID đáp án; zoom ảnh trong phương án không chọn radio, Escape/đóng trả focus; malformed math/ảnh 404 có fallback; công thức dài cuộn riêng; 360/390/768/1280px không tràn ngang; theme tối, chữ 18px và giảm chuyển động; hủy nộp vẫn sửa được, nộp 2/6 câu hiển thị đúng số chưa trả lời và chỉ chuyển kết quả sau phản hồi máy chủ (điểm minh họa 1,67/10).
-- Ảnh chụp: [desktop](review/tsk05-exam-desktop.jpg), [mobile 360px](review/tsk05-exam-mobile.jpg), [tối/chữ lớn](review/tsk05-exam-dark-large.jpg), [kết quả](review/tsk05-result.jpg). Mobile được kiểm tra bằng iframe có chiều rộng CSS xác định trong Chrome, không phải thiết bị thật. Ảnh kết quả có phần nền QA hẹp bên phải, ngoài sản phẩm.
+- Ảnh chụp: [desktop](../../review/tsk05-exam-desktop.jpg), [mobile 360px](../../review/tsk05-exam-mobile.jpg), [tối/chữ lớn](../../review/tsk05-exam-dark-large.jpg), [kết quả](../../review/tsk05-result.jpg). Mobile được kiểm tra bằng iframe có chiều rộng CSS xác định trong Chrome, không phải thiết bị thật. Ảnh kết quả có phần nền QA hẹp bên phải, ngoài sản phẩm.
 - Mất mạng/khôi phục và hết hạn được kiểm chứng bởi unit/integration hiện có; chưa mô phỏng mất mạng trực tiếp trong vòng browser này. Chưa kiểm thử tải cao hay xung đột nhiều tab/thiết bị.
 - Rà soát hoàn thiện độc lập: **disposition: ship**, không có material fix trong phần TSK-05 được lấy mẫu; dựa trên bốn ảnh chụp và source, không chạy detector tự động. Chưa kiểm chứng toàn bộ route/backend trong vòng rà soát thị giác này.
 - Đối chiếu hệ thống thiết kế: giữ nguyên DESIGN.md và sidecar; token, typography, chiều rộng sidebar và thứ tự mobile khớp hệ thống đã duyệt. Tài liệu component mới nằm trong FRONTEND.md và hướng dẫn này.

@@ -1,6 +1,6 @@
 # Hợp đồng HTTP 0.2.0
 
-Nguồn máy đọc được: `contracts/openapi.json` (OpenAPI 3.1.1). Tài liệu này giải thích luồng; tên trường, kiểu và giới hạn lấy từ đặc tả. Nhánh Draft cập nhật client/server cùng nhau; không coi đây là nâng cấp tương thích ngược của API 0.1.
+Nguồn máy đọc được: `contracts/openapi.json` (OpenAPI 3.1.1). Tài liệu này giải thích luồng; tên trường, kiểu và giới hạn lấy từ đặc tả. Client và server cần dùng cùng phiên bản hợp đồng; không mặc định tương thích ngược với API 0.1.
 
 ## Quy ước
 
@@ -26,7 +26,7 @@ Contract.php dùng đặc tả để chọn route, vai trò và kiểm tra tập
 | POST /api/assignments | Chủ lớp và đề | class_id/exam_id/opens_at/closes_at; ghim phiên bản mới nhất, sinh mã phòng riêng |
 | GET /api/room?code=... | Thành viên/chủ đề và lớp | Tìm đúng một lần giao từ mã phòng |
 | GET /api/assignments/{id} | Thành viên/chủ đề và lớp | Phòng chờ với version và lịch sử đúng lần giao |
-| POST /api/attempts | Học sinh | class_exam_id; tạo/tiếp tục lượt trong đúng lần giao |
+| POST /api/attempts | Học sinh | class_exam_id; tạo hoặc trả lượt hiện có trong đúng lần giao; không tạo lượt thứ hai |
 | GET /api/attempts/{id} | Học sinh sở hữu/chủ đề | Nội dung phiên bản đã ghim, đáp án đã nhận và trạng thái |
 | POST /api/attempts/{id}/answers | Học sinh sở hữu | answers:[{question_id,option_id}], không lặp question_id |
 | POST /api/attempts/{id}/submit | Học sinh sở hữu | Body {}; chấm snapshot; nộp lại giữ cùng kết quả |
@@ -64,4 +64,4 @@ Trong lúc thi, mọi phương án đều thiếu is_correct, kể cả giáo vi
 
 401 AUTH_REQUIRED; 403 FORBIDDEN; 419 CSRF; 422 VALIDATION/INVALID_ANSWER/INVALID_EXAM; 409 NOT_OPEN/CLOSED/NO_CREDITS/ATTEMPT_CLOSED; 429 RATE_LIMIT; 503 VERSION_MISSING/VERSION_INTEGRITY/VERSION_UNSUPPORTED. ATTEMPT_CLOSED có error.attempt để chuyển kết quả, không nhận đáp án muộn.
 
-Chưa có revision hoặc operation_id. Body thêm những trường này hiện bị từ chối; giao thức M3 sẽ được thay đổi và kiểm thử cùng client, không đưa vào mô tả như đã hoàn thành. Xem ROADMAP.md.
+Chưa có revision hoặc operation_id. Body thêm những trường này hiện bị từ chối; mọi mở rộng giao thức cần được định nghĩa và kiểm thử cùng client trước khi sử dụng. Xem [giới hạn hiện tại](INTEGRATION.md#giới-hạn-hiện-tại).
